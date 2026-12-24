@@ -62,3 +62,10 @@ Works with **any** OpenAI-compatible / Anthropic-compatible gateway via `--origi
 
 - Built as a standalone companion utility referencing public configuration formats of open-source projects including `musistudio/claude-code-router` (MIT) and `heygen-com/hyperframes` (Apache-2.0).
 - MIT License © 2026 AthrunChen
+
+## Related Open-Source Tools
+
+- [ainestra-multimodal-mcp](https://github.com/AthrunChen/ainestra-multimodal-mcp) — MCP Server for unified image, video, music, 3D & model catalog tools
+- [ainestra-cli](https://github.com/AthrunChen/ainestra-cli) — Zero-dependency CLI for chat, image, video, music & 3D generation
+- [ai-model-price-bench](https://github.com/AthrunChen/ai-model-price-bench) — Live multi-model pricing comparison, cache-savings estimator & TTFT benchmarker
+- [storyboard-asset-kit](https://github.com/AthrunChen/storyboard-asset-kit) — AI video storyboard, HTML timeline & batch asset CLI for HyperFrames, OpenMotion & Toonflow
