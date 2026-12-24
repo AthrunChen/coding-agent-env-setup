@@ -1,0 +1,64 @@
+# coding-agent-env-setup
+
+Zero-dependency Node.js CLI to **generate, validate, and diagnose** unified API gateway configurations across **7 major AI coding agents & routers** — preventing the #1 `/v1` suffix, TOML syntax, and dual-auth mistakes.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node >=18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
+
+## Supported Coding Agents & Routers
+
+| Agent ID | Tool | Protocol | Output Target |
+| --- | --- | --- | --- |
+| `claude-code` | Claude Code | Anthropic Messages | `~/.claude/settings.json` |
+| `codex` | OpenAI Codex CLI | OpenAI Responses | `~/.codex/config.toml` |
+| `opencode` | OpenCode | OpenAI-compatible | `./opencode.json` |
+| `claude-code-router` | [Claude Code Router](https://github.com/musistudio/claude-code-router) (MIT) | Multi-tier router | `~/.claude-code-router/config.json` |
+| `gemini-cli` | Gemini CLI | Gemini Generate Content | Shell export (`~/.zshrc`) |
+| `cline` | Cline / Roo Code | OpenAI-compatible | VS Code provider settings JSON |
+| `hyperframes` | [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) / OpenMotion Workflows | Anthropic + OpenAI | `.env.local` |
+
+## Quick Start (No Install / No npm Registry Required)
+
+Run directly from GitHub via `npx`:
+
+```bash
+# 1. List all 7 supported coding agents & routing profiles
+npx -y github:AthrunChen/coding-agent-env-setup list
+
+# 2. Generate Claude Code settings (auto-strips trailing /v1 to prevent 404s)
+npx -y github:AthrunChen/coding-agent-env-setup generate claude-code --profile balanced
+
+# 3. Generate Codex CLI config.toml (Responses wire_api)
+npx -y github:AthrunChen/coding-agent-env-setup generate codex --profile reasoning
+
+# 4. Generate multi-tier Claude Code Router preset (default / background / think / longContext)
+npx -y github:AthrunChen/coding-agent-env-setup generate claude-code-router --profile budget
+
+# 5. Diagnose your current shell env + probe endpoint reachability
+npx -y github:AthrunChen/coding-agent-env-setup doctor --probe
+
+# 6. Safely write a config with automatic timestamped .bak backup (supports --dry-run)
+npx -y github:AthrunChen/coding-agent-env-setup apply opencode --out ./opencode.json --dry-run
+```
+
+Works with **any** OpenAI-compatible / Anthropic-compatible gateway via `--origin https://your-gateway.example.com`, defaulting to [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=coding-agent-env-setup).
+
+## What `doctor` Catches Automatically
+
+- `ANTHROPIC_TRAILING_V1`: `ANTHROPIC_BASE_URL` ending in `/v1` (causes Claude Code to hit `/v1/v1/messages` -> 404)
+- `ANTHROPIC_DUAL_AUTH`: conflicting `ANTHROPIC_AUTH_TOKEN` + `ANTHROPIC_API_KEY`
+- `OPENAI_MISSING_V1`: `OPENAI_BASE_URL` missing `/v1` suffix
+- `KEY_CONTAINS_QUOTES_OR_SPACES`: accidental quotes or whitespace inside API key env vars
+- Optional `--probe`: verifies live `/health` and `/api/v1/pricing/public` reachability
+
+## 中文简介
+
+`coding-agent-env-setup` 是一款零依赖开源 CLI 工具，帮助开发者一键生成并排查 **Claude Code、OpenAI Codex CLI、OpenCode、Claude Code Router、Gemini CLI、Cline / Roo Code 及 HyperFrames 视频 Agent 工作流** 的多协议网关配置：
+- 支持 `balanced`（均衡）、`budget`（高性价比）、`reasoning`（强推理）三套模型预设；
+- 内置 `doctor` 自动识别 `ANTHROPIC_BASE_URL` 多写 `/v1`、双 Key 冲突、引号空格等高频配置坑；
+- 支持 `--origin` 接入任意兼容网关，开箱适配 [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=coding-agent-env-setup) 与 [开发者文档](https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=coding-agent-env-setup)。
+
+## Attribution & License
+
+- Built as a standalone companion utility referencing public configuration formats of open-source projects including `musistudio/claude-code-router` (MIT) and `heygen-com/hyperframes` (Apache-2.0).
+- MIT License © 2026 AthrunChen
