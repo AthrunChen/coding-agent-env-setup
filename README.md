@@ -43,6 +43,12 @@ npx -y github:AthrunChen/coding-agent-env-setup apply opencode --out ./opencode.
 
 Works with **any** OpenAI-compatible / Anthropic-compatible gateway via `--origin https://your-gateway.example.com`, defaulting to [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=coding-agent-env-setup).
 
+## Frontier Routing Presets (2026-12)
+
+- `balanced` (default): `claude-sonnet-5-6` · `gpt-6.2-sol` / `gpt-6.3-astra` · `gemini-4-carbon` · `deepseek-v4.1-flash` · `kimi-k2.7-code`
+- `budget`: `deepseek-v4.1-flash` · `glm-5.3-flash` · `gemini-3.8-flash` · `qwen-3.8-max`
+- `reasoning`: `claude-opus-5-6` · `gpt-6.3-astra` · `gemini-4-carbon` · `kimi-k3`
+
 ## What `doctor` Catches Automatically
 
 - `ANTHROPIC_TRAILING_V1`: `ANTHROPIC_BASE_URL` ending in `/v1` (causes Claude Code to hit `/v1/v1/messages` -> 404)
@@ -54,7 +60,7 @@ Works with **any** OpenAI-compatible / Anthropic-compatible gateway via `--origi
 ## 中文简介
 
 `coding-agent-env-setup` 是一款零依赖开源 CLI 工具，帮助开发者一键生成并排查 **Claude Code、OpenAI Codex CLI、OpenCode、Claude Code Router、Gemini CLI、Cline / Roo Code 及 HyperFrames 视频 Agent 工作流** 的多协议网关配置：
-- 支持 `balanced`（均衡）、`budget`（高性价比）、`reasoning`（强推理）三套模型预设；
+- 支持 `balanced`（均衡：`claude-sonnet-5-6` / `gpt-6.2-sol` / `gemini-4-carbon`）、`budget`（高性价比：`deepseek-v4.1-flash` / `glm-5.3-flash` / `qwen-3.8-max`）、`reasoning`（强推理：`claude-opus-5-6` / `gpt-6.3-astra`）三套最新前沿模型预设；
 - 内置 `doctor` 自动识别 `ANTHROPIC_BASE_URL` 多写 `/v1`、双 Key 冲突、引号空格等高频配置坑；
 - 支持 `--origin` 接入任意兼容网关，开箱适配 [Ainestra Cloud](https://ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=coding-agent-env-setup) 与 [开发者文档](https://docs.ainestracloud.com/?utm_source=github&utm_medium=oss&utm_campaign=coding-agent-env-setup)。
 

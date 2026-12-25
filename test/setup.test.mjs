@@ -17,7 +17,7 @@ test("claude-code config never appends /v1 to ANTHROPIC_BASE_URL", () => {
   const cfg = generateAgentConfig("claude-code", { baseUrl: "https://api.ainestracloud.com/v1" });
   const parsed = JSON.parse(cfg.content);
   assert.equal(parsed.env.ANTHROPIC_BASE_URL, "https://api.ainestracloud.com");
-  assert.equal(parsed.env.ANTHROPIC_MODEL, "claude-opus-4-8");
+  assert.equal(parsed.env.ANTHROPIC_MODEL, "claude-sonnet-5-6");
 });
 
 test("codex config outputs valid Responses TOML with /v1 base_url", () => {
@@ -25,7 +25,7 @@ test("codex config outputs valid Responses TOML with /v1 base_url", () => {
   assert.equal(cfg.format, "toml");
   assert.match(cfg.content, /base_url = "https:\/\/api\.ainestracloud\.com\/v1"/);
   assert.match(cfg.content, /wire_api = "responses"/);
-  assert.match(cfg.content, /model = "gpt-5\.6-sol"/);
+  assert.match(cfg.content, /model = "gpt-6\.3-astra"/);
 });
 
 test("claude-code-router generates multi-tier JSON matching router schema", () => {
